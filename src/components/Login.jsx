@@ -10,7 +10,7 @@ function Login() {
     const navigate = useNavigate();
     const dispatch = useDispatch();
     const [error,setError] = useState("");
-    const {register, handleSubmit} = useForm();
+    const {register, handleSubmit} = useForm();  //react hook form
 
     const login = async(data) => {
         setError("");
@@ -53,7 +53,7 @@ function Login() {
                     {...register("email",{
                         required: true,
                         validate: {
-                            matchPatern: (value) => /^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/.test(value) ||
+                            matchPatern: (value) => /^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/.test(value) || //regex used for validating email
                             "Email address must be a valid address",
                         }
                     })}
